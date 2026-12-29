@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Habits">
+<meta name="apple-mobile-web-app-title" content="Come On">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Habit tracker 2027</title>
+<title>Come On</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;500;600&display=swap">
 <style>
 /* One phone column: day, month, progress */
@@ -67,6 +67,55 @@ ul{margin:8px 0 0;padding-left:18px}li{margin-top:4px}
 .hours small{display:block;font-size:12px;color:var(--mute)}
 .add{display:flex;gap:8px}.add input{flex:1;min-width:0;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px}
 .add button{width:72px;background:var(--accent);color:var(--on);border-color:var(--accent)}
+#unwell{color:#fff;background:#c0392b;border-color:#c0392b;font-weight:600;min-height:48px;padding:8px 12px}
+#unwell[aria-pressed="true"]{background:var(--card);color:var(--fg);border:2px solid #c0392b}
+#status:empty{display:none}
+#whyBox{border:2px solid #c0392b;border-radius:10px;padding:12px;background:var(--card)}
+.pairBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#whyOk{background:#c0392b;border-color:#c0392b;color:#fff;font-weight:600}
+#whyOk:disabled{opacity:.4}
+#whyBox[hidden],#unwell[hidden],#whyText[hidden]{display:none}
+#whyText{text-align:center;overflow-wrap:anywhere}
+#top{gap:4px}#top button{padding:0;font-size:12px}
+.todo{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 12px;margin-top:8px}
+.todo label{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:40px;overflow-wrap:anywhere}
+.todo label>span{min-width:0}
+.todo input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.todo small{display:block;font-size:12px;color:var(--mute)}
+.todo.done span{text-decoration:line-through;color:var(--mute)}
+.todo button{border:0;background:none;color:var(--mute);min-width:40px}
+.todoAdd{display:flex;gap:8px;margin-top:12px}.todoAdd .field{flex:1;min-width:0;margin:0}
+#todoNone[hidden],#outNone[hidden]{display:none}
+#top button[hidden]{display:none}
+#doneBox[hidden]{display:none}
+#doneN{font-size:28px;line-height:1.3}
+textarea{display:block;width:100%;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;resize:vertical}
+#noteAdd{width:100%;background:var(--accent);color:var(--on);border-color:var(--accent)}
+.entry{border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px}.entry p{margin:4px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}.entry small{color:var(--mute)}.entry button{font-size:13px;min-height:32px;padding:0 12px}
+.hours .habit{border:0;padding:0;background:none}
+.tabs button{min-width:0;padding:0 2px;font-size:13px}
+.field{display:block;width:100%;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px;margin-top:8px}
+.field[hidden],.opt[hidden]{display:none}
+.opt{display:flex;align-items:center;gap:10px;min-height:36px}.opt input{width:20px;height:20px;accent-color:var(--accent)}
+.weight[hidden]{display:none}
+.add[hidden],.bar[hidden]{display:none}
+.won{display:flex;align-items:center;gap:8px;margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid #a87c0a;background:linear-gradient(135deg,#fbe59a,#f5cf55 45%,#dca921);color:#2b1f00;font-weight:600}
+.won div{flex:1;min-width:0;overflow-wrap:anywhere}.won small{display:block;font-weight:400;font-size:12px}
+.won button{border-color:#6e4f00;color:#2b1f00;font-size:13px}
+.habit small.late,.hours small.late{color:#c0271d;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) small.late.late{color:#ff8a80}}
+:root[data-theme="dark"] small.late.late{color:#ff8a80}
+.cal{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;color:var(--accent);font-weight:600}
+.cal:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.cal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.feel{font-size:13px;color:var(--mute);margin-top:8px}
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
+.faces button{font-size:16px;font-weight:600;min-width:0;min-height:42px;padding:0;font-variant-numeric:tabular-nums;border:1px solid var(--line);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.faces .n1{--c:#c96a5f}.faces .n2{--c:#d69a52}.faces .n3{--c:#cdbb58}.faces .n4{--c:#64a57b}.faces .n5{--c:#b8973f}
+.faces button[aria-pressed="true"]{background:color-mix(in srgb,var(--c) 45%,var(--card));border:2px solid var(--c)}
+#feelGraph svg{display:block;width:100%;height:auto;margin-top:8px;font:11px var(--body);fill:var(--mute)}
+.key{display:flex;justify-content:center;gap:16px;font-size:13px}.key i{display:inline-block;width:22px;vertical-align:middle;margin-right:6px}
+#feelNone[hidden]{display:none}
 :root{color-scheme:light dark}
 html{padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}
 body{margin:0}img{max-width:100%}[hidden]{display:none!important}
@@ -74,8 +123,8 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 </head>
 <body>
 <main>
-<header><h1>Habit tracker 2027</h1><p class="note" id="status" role="status">Loading your ticks…</p></header>
-<div class="tabs" style="margin:0"><button id="vd" aria-pressed="true">Tracker</button><button id="va" aria-pressed="false">Progress</button><button id="vg" aria-pressed="false">Goals</button></div>
+<header style="text-align:center"><h1>COME ON</h1><p class="note" id="status" role="status">Loading your ticks…</p></header>
+<div class="tabs" id="top" style="margin:0"><button id="vd" aria-pressed="true">Tracker</button><button id="vt" aria-pressed="false">To do</button><button id="vg" aria-pressed="false">Goals</button><button id="vn" aria-pressed="false">Notes</button><button id="va" aria-pressed="false">Progress</button><button id="vs" aria-pressed="false">Settings</button></div>
 <div class="page" id="pageDay">
 <section>
   <div class="nav"><button id="prev" aria-label="Previous day">‹</button><h2 id="date"></h2><button id="next" aria-label="Next day">›</button></div>
@@ -86,48 +135,106 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
   <div class="nav"><button id="pm" aria-label="Previous month">‹</button><h2 id="month"></h2><button id="nm" aria-label="Next month">›</button></div>
   <div class="grid" id="cal"></div>
 </section>
+<section id="feelBox"><h2>How do you feel?</h2><div class="feel">Physical</div><div class="faces" id="phys" role="group" aria-label="Physical, 1 to 5"></div><div class="feel">Mental</div><div class="faces" id="moods" role="group" aria-label="Mental, 1 to 5"></div></section>
+<section id="dayBox" hidden><h2>Notes</h2><div id="dayEntries"></div></section>
+<button id="unwell">Exclude day</button>
+<div id="whyBox" hidden><label for="whyIn">Why are you excluding this day? (required)</label><textarea id="whyIn" rows="3"></textarea><div class="pairBtns"><button id="whyCancel">Cancel</button><button id="whyOk" disabled>Exclude day</button></div></div>
+<p class="note" id="whyText" hidden></p>
+</div>
+<div class="page" id="pageTodo" hidden>
+<section><div class="nav"><button id="tPrev" aria-label="Previous day">‹</button><h2 id="tDate"></h2><button id="tNext" aria-label="Next day">›</button></div>
+<div id="todoList"></div><p class="note" id="todoNone">Nothing on the list yet.</p>
+<div class="todoAdd"><input class="field" id="todoIn" type="text" maxlength="200" placeholder="Add a task" aria-label="Add a task" enterkeyhint="done"><button id="todoBtn">Add</button></div></section>
+<section><h2>Outstanding tasks</h2><div id="outList"></div><p class="note" id="outNone">Nothing outstanding.</p></section>
 </div>
 <div class="page" id="pageStats" hidden>
 <section>
   <h2>Perfect-day streak</h2>
   <div class="pair"><div><div class="big" id="now">0</div>Current</div><div><div class="big" id="best">0</div>Best</div></div>
 </section>
+<section><h2>Totals</h2><div class="pair"><div id="doneBox"><div class="big" id="doneN">0 out of 0</div>To-dos ticked off</div><div><div class="big" id="goalN">0</div>Goals achieved</div></div></section>
+<section id="feelStats"><h2>How you feel</h2>
+<div class="nav" style="margin-top:8px"><button id="feelPrev" aria-label="Previous month">‹</button><div id="feelMonth"></div><button id="feelNext" aria-label="Next month">›</button></div>
+<div id="feelGraph"></div>
+<div class="key"><span><i style="border-top:3px solid var(--accent)"></i>Physical</span><span><i style="border-top:3px dashed var(--leave)"></i>Mental</span></div>
+<p class="note" id="feelNone">Nothing logged this month.</p></section>
 <section><h2>Weight</h2><p class="note" id="weightNow"></p><div id="chart"></div></section>
 <section><h2>What you do well</h2><ul id="good"></ul></section>
 <section><h2>Where to improve</h2><ul id="weak"></ul></section>
 <section>
   <h2>Completion</h2>
-  <div class="tabs"><button id="tm" aria-pressed="true">This month</button><button id="ty" aria-pressed="false">Since 28 Dec</button></div>
+  <div class="tabs"><button id="tm" aria-pressed="true">This month</button><button id="ty" aria-pressed="false">This year</button></div>
   <div id="stats"></div>
 </section>
 </div>
 <div class="page" id="pageGoals" hidden>
-<section><h2>Countdown</h2><div class="big" id="left"></div><div id="leftText"></div></section>
 <section><h2>Goals</h2><div id="goals" style="display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px"></div></section>
+<section id="historyBox" hidden><h2>Achieved</h2><div id="historyList"></div></section>
 </div>
-<section><h2>Backup</h2><p class="note">Your log is saved on this device only. Save a backup now and then.</p>
-<div class="tabs"><button id="bkSave">Save backup</button><button id="bkLoad">Restore</button></div><input type="file" id="bkFile" accept=".json,application/json" hidden></section>
+<div class="page" id="pageNotes" hidden>
+<section><div class="nav"><h2>New note</h2><span class="cal"><span id="noteDay">Today</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><input id="noteDate" type="date" aria-label="Change the note's date"></span></div><textarea id="noteIn" rows="4" aria-label="New note"></textarea><button id="noteAdd">Add note</button></section>
+<section><h2>Your notes</h2><div id="noteList"></div></section>
+</div>
+<div class="page" id="pageSettings" hidden>
+<section><h2>Start date</h2><input class="field" id="startIn" type="date" aria-label="Start date"></section>
+<section><h2>Habits</h2><div id="habitSettings"></div></section>
+<section><h2>Goals</h2><div id="goalSettings"></div></section>
+<section><h2>Weight</h2><label class="opt"><input type="checkbox" id="weightOn"> Track weight</label><input class="field" id="twIn" type="number" inputmode="decimal" step="0.1" placeholder="Target in kg" aria-label="Target weight in kg"><label class="opt" for="twDue" id="twDueLabel">Target date</label><input class="field" id="twDue" type="date" style="margin:0"></section>
+<section><h2>Feelings</h2><label class="opt"><input type="checkbox" id="feelOn"> Track how you feel</label></section>
+<section><h2>To do</h2><label class="opt"><input type="checkbox" id="todoOn"> Show To do tab</label></section>
+<section><h2>Backup</h2><p class="note">Save a backup now and then, and before changing phones.</p>
+<div class="add" style="margin-top:8px"><button id="bkSave" style="flex:1">Save backup</button><button id="bkLoad" style="flex:1">Restore</button></div>
+<button id="bkConfirm" hidden style="width:100%;margin-top:8px">Replace my log with this backup</button><input type="file" id="bkFile" accept=".json,application/json" hidden></section>
+</div>
 </main>
 <script>
-const H=[["r","Read"],["w","Drink 3L of water"],["h","7.5 billable hours"],["s","10,000 steps"],["e","Eating plan"]];
+const DEF=Object.fromEntries(["r","w","h","s","e"].map((k,i)=>[k,{name:"Habit "+(i+1)}]));
+const cfg=k=>({show:true,x:false,wk:false,one:false,...DEF[k],...(data.settings||{})[k]});
+let H=[];
+const refreshH=()=>{H=Object.keys(DEF).filter(k=>cfg(k).show).map(k=>[k,cfg(k).name])};
+const weightOn=()=>(data.settings||{}).weight!==false;
+const feelingsOn=()=>(data.settings||{}).feel!==false;
+const todoTabOn=()=>(data.settings||{}).todo!==false;
+const skipKey=k=>k==="h"?"l":k==="e"?"c":"x"+k;
+const skipLabel=()=>"Excluded";
 const $=id=>document.getElementById(id);
-const first=new Date(2026,11,28), last=new Date(2027,11,31);
+let first, last;
 const midnight=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 const clamp=d=>d<first?first:d>last?last:d;
-const mi=d=>(d.getFullYear()-2026)*12+d.getMonth()-11;
+const mi=d=>(d.getFullYear()-first.getFullYear())*12+d.getMonth()-first.getMonth();
 const mk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
 const dk=d=>String(d.getDate()).padStart(2,"0");
+const iso=d=>mk(d)+"-"+dk(d);
 const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const parseDay=t=>{const [y,m,d]=String(t).split("-").map(Number);return y>=2000&&y<=2200?new Date(y,m-1,d):null};
+let data={};
+function setRange(){
+  first=parseDay((data.settings||{}).start)||midnight();
+  last=new Date(Math.max(midnight().getFullYear(),first.getFullYear())+1,11,31);
+}
+function earliest(){
+  const days=Object.keys(data).filter(m=>/^\d{4}-\d{2}$/.test(m)).flatMap(m=>Object.keys(data[m]).map(d=>m+"-"+d)).sort();
+  return days.length?parseDay(days[0]):midnight();
+}
+function ensureStart(){
+  for(const k of Object.keys(data).filter(k=>/^goals-\d{4}$/.test(k)).sort().reverse()){
+    const add=Object.entries(data[k]).filter(([id])=>/^g\d$/.test(id)&&!(data.goals||{})[id]);
+    if(add.length){data.goals={...data.goals,...Object.fromEntries(add)};save("goals")}
+    if(add.length||Object.keys(data[k]).length){data[k]={};save(k)}
+  }
+  if((data.settings||{}).start)return;
+  data.settings={...data.settings,start:iso(earliest())}; save("settings");
+}
+setRange();
 let sel=clamp(midnight()), view=mi(sel), scope="m";
-let data={}, ready=false, col=null, local=false;
+let ready=false, col=null, local=false;
 const busy={}, dirty={};
 const get=d=>(data[mk(d)]||{})[dk(d)]||{};
 const weekday=d=>d.getDay()%6!==0;
-const applies=d=>H.filter(([k])=>k!=="h"||weekday(d));
-const SKIP={h:["l","Annual leave"],e:["c","Cheat day"]};
-const skipped=(d,k)=>!!(SKIP[k]&&get(d)[SKIP[k][0]]);
-const ok=(d,k)=>skipped(d,k)||!!get(d)[k];
-const otherCheat=d=>{const mon=add(d,-((d.getDay()+6)%7));return [0,1,2,3,4,5,6].map(i=>add(mon,i)).find(x=>+x!==+d&&get(x).c)};
+const applies=d=>H.filter(([k])=>!cfg(k).wk||weekday(d));
+const skipped=(d,k)=>!!get(d)[skipKey(k)];
+const ok=(d,k)=>!!get(d).u||skipped(d,k)||!!get(d)[k];
+const otherSkip=(d,k)=>{const mon=add(d,-((d.getDay()+6)%7));return [0,1,2,3,4,5,6].map(i=>add(mon,i)).find(x=>+x!==+d&&skipped(x,k))};
 const done=d=>applies(d).filter(([k])=>ok(d,k)).length;
 
 function change(key,val){
@@ -136,11 +243,11 @@ function change(key,val){
   save(m); render();
 }
 async function save(m){
-  if(local){try{localStorage.setItem("habits2027",JSON.stringify(data));$("status").textContent="Saved on this device."}catch(e){$("status").textContent="This browser can't save your ticks."}return}
+  if(local){try{localStorage.setItem("habits2027",JSON.stringify(data));$("status").textContent=""}catch(e){$("status").textContent="This browser can't save your ticks."}return}
   dirty[m]=true; if(busy[m])return; busy[m]=true;
   while(dirty[m]){
     dirty[m]=false;
-    try{await col.doc(m).set({days:data[m]});$("status").textContent="Saved"}
+    try{await col.doc(m).set({days:data[m]});$("status").textContent=""}
     catch(e){$("status").textContent="Couldn't save that change. Check your connection and tick it again."}
   }
   busy[m]=false;
@@ -151,121 +258,438 @@ function saveWeight(){
   if(el.value===""&&!el.validity.badInput)delete day.kg;
   else if(v>=20&&v<=400)day.kg=Math.round(v*10)/10;
   else{$("status").textContent="Enter a weight between 20 and 400 kg.";return}
-  data[m]={...data[m],[dk(inputDay)]:day}; save(m); weightChart();
+  data[m]={...data[m],[dk(inputDay)]:day}; save(m); checkGoals(); render();
+}
+function habitStreak(k){
+  const today=midnight(), counts=d=>!cfg(k).wk||weekday(d);
+  let end=null, start=null, n=0;
+  for(let d=today;d>=first;d=add(d,-1)){
+    if(!counts(d))continue;
+    if(ok(d,k)){end=end||d;start=d;n++}
+    else if(+d!==+today)break;
+  }
+  if(!n)return "";
+  const after=m=>{const x=new Date(start.getFullYear(),start.getMonth()+m,1);x.setDate(Math.min(start.getDate(),new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x};
+  const stop=add(end,1); let months=0;
+  while(after(months+1)<=stop)months++;
+  if(!months)return n+" day streak";
+  const days=Math.round((stop-after(months))/864e5), say=(v,w)=>v+" "+w+(v===1?"":"s");
+  return say(months,"month")+(days?" and "+say(days,"day"):"")+" streak";
+}
+const MOODS=["Very low","Low","OK","Good","Very good"];
+const FEEL=[["phys","phys","Physical"],["moods","mood","Mental"]];
+function renderMoods(future){
+  for(const [box,key,label] of FEEL){
+    const cur=get(sel)[key];
+    $(box).replaceChildren(...MOODS.map((name,i)=>{
+      const b=document.createElement("button"); b.id=key+i; b.title=name; b.setAttribute("aria-label",label+" "+(i+1)+" of 5, "+name);
+      b.textContent=i+1; b.className="n"+(i+1);
+      b.setAttribute("aria-pressed",cur===i+1); b.disabled=!ready||future;
+      b.onclick=()=>{const m=mk(sel), day={...get(sel)}; if(day[key]===i+1)delete day[key]; else day[key]=i+1;
+        data[m]={...data[m],[dk(sel)]:day}; save(m); render(); $(key+i).focus()};
+      return b;
+    }));
+  }
+}
+let feelShift=0;
+function feelChart(){
+  const now=clamp(midnight()), min=-mi(now), max=mi(last)-mi(now);
+  feelShift=Math.max(min,Math.min(max,feelShift));
+  const m=new Date(now.getFullYear(),now.getMonth()+feelShift,1), len=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+  $("feelMonth").textContent=m.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+  $("feelPrev").disabled=feelShift<=min; $("feelNext").disabled=feelShift>=max;
+  const X=d=>26+(d-1)/(len-1)*300, Y=v=>10+(5-v)*32;
+  let g="", count=0;
+  for(let v=1;v<=5;v++)g+=`<line x1="26" x2="326" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="14" y="${Y(v)+4}" text-anchor="middle">${v}</text>`;
+  for(const d of [1,8,15,22,len])g+=`<text x="${X(d)}" y="158" text-anchor="middle">${d}</text>`;
+  for(const [key,colour,dash] of [["phys","var(--accent)",""],["mood","var(--leave)","5 4"]]){
+    const pts=[];
+    for(let d=1;d<=len;d++){const v=Number(get(new Date(m.getFullYear(),m.getMonth(),d))[key]);if(v>=1&&v<=5)pts.push([X(d),Y(v)])}
+    count+=pts.length;
+    g+=`<polyline fill="none" stroke="${colour}" stroke-width="2.5" stroke-dasharray="${dash}" points="${pts.map(p=>p.join(",")).join(" ")}"/>`;
+    g+=pts.map(([x,y])=>key==="phys"?`<circle cx="${x}" cy="${y}" r="3.5" fill="${colour}"/>`:`<rect x="${x-3}" y="${y-3}" width="6" height="6" fill="${colour}"/>`).join("");
+  }
+  $("feelNone").hidden=!!count;
+  $("feelGraph").innerHTML=`<svg viewBox="0 0 340 164" role="img" aria-label="Physical and mental ratings by day">${g}</svg>`;
+}
+let whyFor=null;
+const todos=()=>(data.todos||{}).list||[];
+function setTodos(list){data.todos={list};save("todos");render()}
+let tShift=0, todoArmed=null;
+function todoRow(t,p,note){
+  const row=document.createElement("div"); row.className="todo"+(t.done?" done":"");
+  const l=document.createElement("label"), c=document.createElement("input"), text=document.createElement("span");
+  c.type="checkbox"; c.id=p+"t"+t.id; c.checked=!!t.done; c.disabled=!ready; text.textContent=t.t;
+  if(note){const m=document.createElement("small"); m.textContent=note; text.append(m)}
+  c.onchange=()=>{setTodos(todos().map(x=>x.id===t.id?{...x,done:c.checked?iso(midnight()):null}:x)); $(c.id)?.focus()};
+  l.append(c,text);
+  const del=document.createElement("button"), key=p+"x"+t.id, armed=todoArmed===key;
+  del.textContent=armed?"Delete?":"×"; del.id=key; del.disabled=!ready; del.setAttribute("aria-label",(armed?"Confirm delete ":"Delete ")+t.t);
+  del.onclick=()=>{if(armed){todoArmed=null; setTodos(todos().filter(x=>x.id!==t.id))}else{todoArmed=key; renderTodos(); $(key).focus()}};
+  del.onblur=()=>setTimeout(()=>{if(todoArmed===key&&document.activeElement?.id!==key){todoArmed=null; renderTodos()}},200);
+  row.append(l,del); return row;
+}
+function renderTodos(){
+  const today=midnight(), d=new Date(today.getFullYear(),today.getMonth(),today.getDate()+tShift), day=iso(d), now=iso(today);
+  $("tDate").textContent=tShift===0?"Today":d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"long"});
+  const list=todos().filter(t=>t.day===day).sort((a,b)=>!!a.done-!!b.done||a.id-b.id);
+  $("todoNone").hidden=!!list.length;
+  $("todoList").replaceChildren(...list.map(t=>todoRow(t,"d")));
+  const out=todos().filter(t=>!t.done&&t.day<=now).sort((a,b)=>a.day.localeCompare(b.day)||a.id-b.id);
+  $("outNone").hidden=!!out.length;
+  $("outList").replaceChildren(...out.map(t=>{
+    const when=new Date(t.day+"T00:00:00"), n=Math.round((today-when)/864e5);
+    const ago=n===0?"Today":n===1?"1 day ago":n+" days ago";
+    return todoRow(t,"o",n===0?ago:ago+" ("+when.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+")");
+  }));
+  $("todoBtn").disabled=$("todoIn").disabled=!ready;
+}
+function addTodo(){
+  const t=$("todoIn").value.trim(); if(!t||!ready)return;
+  const today=midnight(), day=iso(new Date(today.getFullYear(),today.getMonth(),today.getDate()+tShift));
+  $("todoIn").value=""; setTodos([...todos(),{id:Date.now()+Math.random(),t,day,done:null}]); $("todoIn").focus();
 }
 function render(){
+  renderTodos();
+  refreshH();
+  const was=+first; setRange();
+  if(+first!==was){sel=clamp(midnight());view=mi(sel)}
   const today=midnight(), future=sel>today, x=get(sel);
   $("date").textContent=sel.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"long"});
   if(+inputDay!==+sel||document.activeElement!==$("kg"))$("kg").value=x.kg??"";
   inputDay=sel; $("kg").disabled=!ready||future;
   $("prev").disabled=sel<=first; $("next").disabled=sel>=last;
-  const used=otherCheat(sel);
+  renderMoods(future);
   $("habits").replaceChildren(...applies(sel).map(([k,n])=>{
-    const off=skipped(sel,k), on=!off&&!!x[k];
+    const off=!!x.u||skipped(sel,k), on=!off&&!!x[k];
     const row=document.createElement("div"); row.className="row"+(on?" on":"");
     const b=document.createElement("button"); b.className="habit"; b.id="h-"+k;
     b.setAttribute("aria-pressed",on); b.disabled=!ready||future||off;
     b.innerHTML='<span class="box">'+(on?"✓":off?"–":"")+'</span><span></span>';
     b.lastChild.textContent=n; b.onclick=()=>{change(k,!x[k]);$("h-"+k).focus()}; row.append(b);
-    if(SKIP[k]){
-      const [f,label]=SKIP[k];
-      if(off){const t=document.createElement("small");t.textContent=label+", counts as done";b.lastChild.append(t)}
+    const run=habitStreak(k);
+    if(run){const t=document.createElement("small");t.textContent=run;b.lastChild.append(t)}
+    if(cfg(k).x||skipped(sel,k)){
+      const f=skipKey(k), label=skipLabel(), used=cfg(k).one?otherSkip(sel,k):null;
+      if(off&&!x.u){const t=document.createElement("small");t.textContent=label+", counts as done";b.lastChild.append(t)}
       const c=document.createElement("button"); c.className="skip"; c.id="x-"+k; c.textContent="×";
       c.setAttribute("aria-pressed",off); c.setAttribute("aria-label",label);
-      c.disabled=!ready||(k==="e"&&!off&&!!used);
+      c.disabled=!ready||!!x.u||(!off&&!!used);
+      if(used&&!off)c.title="Already used this week";
       c.onclick=()=>{change(f,!off);$("x-"+k).focus()}; row.append(c);
     }
     return row;
   }));
 
-  const vm=new Date(2027,view-1,1);
+  const u=$("unwell"); u.disabled=!ready; u.setAttribute("aria-pressed",!!x.u);
+  u.textContent=x.u?"Day excluded. Tap to undo":"Exclude day: unwell or extenuating";
+  if(whyFor!==null&&(whyFor!==sel.getTime()||x.u))whyFor=null;
+  u.hidden=whyFor!==null; $("whyBox").hidden=whyFor===null;
+  $("whyText").hidden=!(x.u&&x.why); $("whyText").textContent=x.u&&x.why?"Reason: "+x.why:"";
+  const vm=new Date(first.getFullYear(),first.getMonth()+view,1);
   $("month").textContent=vm.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
-  $("pm").disabled=view===0; $("nm").disabled=view===12;
+  $("pm").disabled=view===0; $("nm").disabled=view>=mi(last);
   const cells=["M","T","W","T","F","S","S"].map(t=>{const s=document.createElement("span");s.textContent=t;return s});
   for(let i=(vm.getDay()+6)%7;i>0;i--)cells.push(document.createElement("span"));
   for(let d=vm;d.getMonth()===vm.getMonth();d=add(d,1)){
     const day=d, b=document.createElement("button"), n=done(d), all=applies(d).length;
     b.className="day"+(+d===+today?" today"+(n===all?" good":""):d>=first&&d<today?(n===all?" good":n*2>=all?" mid":" bad"):"")+(+d===+sel?" sel":"");
-    b.innerHTML=d.getDate()+"<small>"+[get(d).l&&weekday(d)?"AL":"",get(d).c?"CD":""].join(" ")+"</small>";
-    b.setAttribute("aria-label",d.getDate()+", "+n+" of "+all+" done"+(get(d).l?", annual leave":"")+(get(d).c?", cheat day":""));
+    b.innerHTML=d.getDate()+"<small>"+(get(d).u?"EX":"")+"</small>";
+    b.setAttribute("aria-label",d.getDate()+", "+n+" of "+all+" done"+(get(d).u?", day excluded":""));
     b.disabled=day<first; b.onclick=()=>{sel=day;render()}; cells.push(b);
   }
   $("cal").replaceChildren(...cells);
 
-  const from=scope==="m"&&vm>first?vm:first;
-  let to=scope==="m"?new Date(vm.getFullYear(),vm.getMonth()+1,0):last; if(today<to)to=today;
+  const yr=vm.getFullYear(); $("ty").textContent=yr;
+  const start=scope==="m"?vm:new Date(yr,0,1), from=start>first?start:first;
+  let to=scope==="m"?new Date(yr,vm.getMonth()+1,0):new Date(yr,11,31); if(today<to)to=today;
   const tally=H.map(()=>[0,0]);
   for(let d=from;d<=to;d=add(d,1))applies(d).forEach(([k])=>{const t=tally[H.findIndex(h=>h[0]===k)];t[1]++;if(ok(d,k))t[0]++});
   insights(today);
   weightChart();
+  feelChart();
+  const counted=todos().filter(t=>t.done||t.day<=iso(midnight())), ticked=counted.filter(t=>t.done).length;
+  $("doneBox").hidden=!todoTabOn(); $("doneN").textContent=ticked+" out of "+counted.length;
+  $("goalN").textContent=((data.history||{}).list||[]).length;
   renderGoals(today);
+  renderNotes();
+  renderSettings();
+  renderDayNotes();
   $("stats").innerHTML=H.map(([k,n],i)=>{const [a,b]=tally[i],p=b?Math.round(a/b*100):0;
-    return '<div class="stat"><div><span>'+n+'</span><span>'+(b?a+"/"+b+" · "+p+"%":"Not started")+'</span></div><div class="bar"><i style="width:'+p+'%"></i></div></div>'}).join("");
+    return '<div class="stat"><div><span>'+esc(n)+'</span><span>'+(b?a+"/"+b+" · "+p+"%":"Not started")+'</span></div><div class="bar"><i style="width:'+p+'%"></i></div></div>'}).join("");
 }
-const GOAL=75;
+const esc=t=>t.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const goalKg=()=>Number((data.goals||{}).target)||null;
 function weightChart(){
+  const GOAL=goalKg(), extra=GOAL?[GOAL]:[];
   const pts=[];
-  for(let d=first;d<=last;d=add(d,1)){const v=get(d).kg;if(v!=null)pts.push([d,v])}
-  if(!pts.length){$("weightNow").textContent="Add your weight on the Tracker tab to start the chart. Goal: "+GOAL+" kg.";$("chart").replaceChildren();return}
-  const v=pts.map(p=>p[1]), lo=Math.floor((Math.min(GOAL,...v)-2)/5)*5, hi=Math.ceil((Math.max(GOAL,...v)+2)/5)*5;
+  for(let d=first;d<=last;d=add(d,1)){const v=Number(get(d).kg);if(get(d).kg!=null&&isFinite(v))pts.push([d,v])}
+  if(!pts.length){$("weightNow").textContent="Add your weight on the Tracker tab to start the chart."+(GOAL?" Goal: "+GOAL+" kg.":"");$("chart").replaceChildren();return}
+  const v=pts.map(p=>p[1]), lo=Math.floor((Math.min(...extra,...v)-2)/5)*5, hi=Math.ceil((Math.max(...extra,...v)+2)/5)*5;
   const day=d=>Math.round((d-first)/864e5), x0=day(pts[0][0]), span=Math.max(day(pts[pts.length-1][0])-x0,7);
   const X=d=>36+(day(d)-x0)/span*290, Y=k=>12+(hi-k)/(hi-lo)*150;
-  const step=Math.max(5,Math.ceil((hi-lo)/25)*5), f=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  const step=Math.max(5,Math.ceil((hi-lo)/25)*5), f=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",...(span>300?{year:"2-digit"}:{})});
   let g="";
   for(let k=lo;k<=hi;k+=step)g+=`<line x1="36" x2="326" y1="${Y(k)}" y2="${Y(k)}" stroke="var(--line)"/><text x="30" y="${Y(k)+4}" text-anchor="end">${k}</text>`;
-  g+=`<line x1="36" x2="326" y1="${Y(GOAL)}" y2="${Y(GOAL)}" stroke="var(--leave)" stroke-width="2" stroke-dasharray="6 4"/><text x="326" y="${Y(GOAL)-5}" text-anchor="end" style="fill:var(--leave)">Goal ${GOAL} kg</text>`;
+  if(GOAL)g+=`<line x1="36" x2="326" y1="${Y(GOAL)}" y2="${Y(GOAL)}" stroke="var(--leave)" stroke-width="2" stroke-dasharray="6 4"/><text x="326" y="${Y(GOAL)-5}" text-anchor="end" style="fill:var(--leave)">Goal ${GOAL} kg</text>`;
   g+=`<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${pts.map(([d,k])=>X(d)+","+Y(k)).join(" ")}"/>`;
   g+=pts.map(([d,k])=>`<circle cx="${X(d)}" cy="${Y(k)}" r="3" fill="var(--accent)"><title>${f(d)}: ${k} kg</title></circle>`).join("");
   g+=`<text x="36" y="180">${f(pts[0][0])}</text><text x="326" y="180" text-anchor="end">${f(add(pts[0][0],span))}</text>`;
-  const now=v[v.length-1], gap=Math.round((now-GOAL)*10)/10;
-  $("weightNow").textContent="Latest: "+now+" kg, "+(gap===0?"on your goal.":Math.abs(gap)+" kg "+(gap>0?"above":"below")+" your "+GOAL+" kg goal.");
-  $("chart").innerHTML=`<svg viewBox="0 0 340 186" role="img" aria-label="Weight over time against a ${GOAL} kg goal">${g}</svg>`;
+  const now=v[v.length-1], gap=GOAL?Math.round((now-GOAL)*10)/10:null;
+  $("weightNow").textContent=!GOAL?"Latest: "+now+" kg. Set a target in Settings.":"Latest: "+now+" kg, "+(gap===0?"on your goal.":Math.abs(gap)+" kg "+(gap>0?"above":"below")+" your "+GOAL+" kg goal.");
+  $("chart").innerHTML=`<svg viewBox="0 0 340 186" role="img" aria-label="Weight over time ">${g}</svg>`;
 }
-const GOALS=[["tw","Target weight"],["bk","30 books"],["hr","1,500 billable hours"]];
-function bookRow(){
-  const n=(data.goals||{}).n||0, row=document.createElement("div");
-  row.className="row"+(n>=30?" on":""); row.style.alignItems="center";
-  const t=document.createElement("div"); t.style.cssText="flex:1;min-width:0;padding:12px";
-  t.textContent="30 books"; const c=document.createElement("small"); c.style.cssText="display:block;color:var(--mute)"; c.textContent=n+" read"+(n>=30?", goal reached":""); t.append(c); row.append(t);
-  for(const [id,label,step,name] of [["bm","−1",-1,"Remove a book"],["bp","+1",1,"Add a finished book"]]){
-    const b=document.createElement("button"); b.id=id; b.textContent=label; b.setAttribute("aria-label",name);
-    b.style.cssText="width:56px;align-self:stretch;font-size:18px;font-weight:600"+(step>0?";color:var(--accent)":"");
-    b.disabled=!ready||(step<0&&!n);
-    b.onclick=()=>{data.goals={...data.goals,n:Math.max(0,n+step)};save("goals");render();$(id).focus()};
-    row.append(b);
+const GOALS=["g1","g2","g3","g4","g5"];
+const gcfg=id=>({name:"Goal "+(GOALS.indexOf(id)+1),type:"off",target:null,unit:"",due:null,...(data.settings||{})[id]});
+const round2=v=>Math.round(v*100)/100;
+const state=id=>yg()[id]||{};
+const setState=(id,patch)=>putGoal({[id]:{...state(id),...patch}});
+const value=id=>{const c=gcfg(id),x=state(id);return c.type==="count"?x.n||0:c.type==="total"?round2((x.log||[]).reduce((a,v)=>a+v,0)):x.best||0};
+const reached=id=>{const c=gcfg(id);return c.type==="tick"?!!state(id).done:c.target>0&&value(id)>=c.target};
+const drafts={};
+function goalBox(id){
+  const c=gcfg(id), x=state(id), done=reached(id);
+  if(c.type==="tick"){
+    const b=document.createElement("button"); b.className="habit"; b.id=id+"-tick"; b.setAttribute("aria-pressed",done); b.disabled=!ready;
+    b.innerHTML='<span class="box">'+(done?"✓":"")+'</span><span></span>'; b.lastChild.textContent=c.name; b.lastChild.append(countdown(c.due));
+    b.onclick=()=>{setState(id,{done:done?0:1});$(id+"-tick")?.focus()};
+    return b;
   }
-  return row;
-}
-let draft="";
-function setHours(log){data.goals={...data.goals,log};save("goals");render()}
-function hoursBox(){
-  const log=(data.goals||{}).log||[], total=Math.round(log.reduce((a,v)=>a+v,0)*100)/100;
-  const num=v=>v.toLocaleString("en-GB",{maximumFractionDigits:2});
-  const box=document.createElement("form"); box.className="hours"+(total>=1500?" on":""); box.noValidate=true;
-  box.innerHTML='<div>1,500 billable hours<small></small></div><div class="bar"><i></i></div><div class="add"><input id="hrIn" type="number" inputmode="decimal" step="any" placeholder="e.g. 6.2" aria-label="Hours to add"><button id="hrAdd">Add</button></div><button type="button" id="hrUndo"></button>';
-  box.querySelector("small").textContent=num(total)+" logged"+(total>=1500?", goal reached":", "+num(Math.round((1500-total)*100)/100)+" to go");
-  box.querySelector("i").style.width=Math.min(100,total/15)+"%";
-  const input=box.querySelector("input"), add=box.querySelector("#hrAdd"), undo=box.querySelector("#hrUndo");
-  input.value=draft; input.oninput=()=>draft=input.value; input.disabled=add.disabled=!ready;
-  box.onsubmit=e=>{e.preventDefault();const v=Math.round(parseFloat(input.value)*100)/100;
-    if(!(v>0&&v<=1500)){$("status").textContent="Enter hours between 0.01 and 1500.";return}
-    draft="";setHours([...log,v])};
-  undo.hidden=!log.length; undo.disabled=!ready; undo.textContent="Undo last ("+num(log[log.length-1]||0)+" hours)";
-  undo.onclick=()=>setHours(log.slice(0,-1));
+  const num=v=>v.toLocaleString("en-GB",{maximumFractionDigits:2}), unit=c.unit?" "+c.unit:"", v=value(id);
+  const box=document.createElement("form"); box.className="hours"+(done?" on":""); box.noValidate=true;
+  box.innerHTML='<div><span></span><small></small></div><div class="bar"><i></i></div><div class="add"></div>';
+  box.querySelector("span").textContent=c.name;
+  box.querySelector("small").textContent=(c.type==="best"?"Best: ":"")+num(v)+(c.target?" of "+num(c.target):"")+unit+(done?", goal reached":c.target?"":". Set a target in Settings");
+  box.querySelector(".bar").hidden=!c.target;
+  box.firstChild.append(countdown(c.due));
+  box.querySelector("i").style.width=(c.target?Math.min(100,v/c.target*100):0)+"%";
+  const row=box.querySelector(".add");
+  const button=(bid,text,label)=>{const b=document.createElement("button");b.id=bid;b.textContent=text;if(label)b.setAttribute("aria-label",label);b.disabled=!ready;return b};
+  if(c.type==="count"){
+    for(const [suffix,text,step] of [["-minus","−1",-1],["-plus","+1",1]]){
+      const b=button(id+suffix,text,(step>0?"Add one to ":"Remove one from ")+c.name); b.type="button"; b.style.flex="1";
+      if(step<0){b.style.background="none";b.style.color="var(--fg)";b.disabled=!ready||!v}
+      b.onclick=()=>{setState(id,{n:Math.max(0,v+step)});$(id+suffix)?.focus()};
+      row.append(b);
+    }
+    return box;
+  }
+  const input=document.createElement("input"); input.id=id+"-in"; input.type="number"; input.inputMode="decimal"; input.step="any";
+  input.placeholder=c.type==="total"?"Amount to add":"Your best so far"; input.setAttribute("aria-label",input.placeholder+" for "+c.name);
+  input.value=drafts[id]??""; input.oninput=()=>drafts[id]=input.value; input.disabled=!ready;
+  row.append(input,button(id+"-go",c.type==="total"?"Add":"Save"));
+  const log=x.log||[];
+  box.onsubmit=e=>{e.preventDefault();const n=round2(parseFloat(input.value));
+    if(!(n>0&&n<=1e9)){$("status").textContent="Enter a number above 0.";return}
+    delete drafts[id];$("status").textContent="";setState(id,c.type==="total"?{log:[...log,n]}:{best:n})};
+  if(c.type==="total"&&log.length){
+    const u=button(id+"-undo","Undo last ("+num(log[log.length-1])+unit+")"); u.type="button";
+    u.onclick=()=>setState(id,{log:log.slice(0,-1)}); box.append(u);
+  }
   return box;
 }
-function renderGoals(today){
-  const n=Math.max(0,Math.round((new Date(2027,11,20)-today)/864e5));
-  $("left").textContent=n; $("leftText").textContent=(n===1?"day":"days")+" until 20 December 2027";
-  $("goals").replaceChildren(...GOALS.map(([k,name])=>{
-    if(k==="bk")return bookRow();
-    if(k==="hr")return hoursBox();
-    const on=!!(data.goals||{})[k], b=document.createElement("button");
-    b.className="habit"; b.id="g-"+k; b.setAttribute("aria-pressed",on); b.disabled=!ready;
-    b.innerHTML='<span class="box">'+(on?"✓":"")+'</span><span></span>'; b.lastChild.textContent=name;
-    b.onclick=()=>{data.goals={...data.goals,[k]:on?0:1};save("goals");render();$("g-"+k).focus()};
-    return b;
+const notes=()=>(data.notes||{}).list||[];
+function setNotes(list){data.notes={list};save("notes");render()}
+const addedOn=n=>new Date(n.added).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+function noteLabel(){
+  const d=parseDay($("noteDate").value);
+  $("noteDay").textContent=!d||+d===+midnight()?"Today":d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+}
+function renderNotes(){
+  const nd=$("noteDate"); nd.max=iso(midnight()); if(!nd.dataset.picked)nd.value=iso(midnight());
+  $("noteAdd").disabled=$("noteIn").disabled=nd.disabled=!ready;
+  noteLabel();
+  const items=notes().map((n,i)=>{
+    const e=document.createElement("div"); e.className="entry";
+    const d=document.createElement("small"); d.textContent=n.added?new Date(n.at).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})+", added "+addedOn(n):new Date(n.at).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+    const t=document.createElement("p"); t.textContent=n.t;
+    const b=document.createElement("button"); b.textContent="Delete";
+    b.onclick=()=>{if(b.textContent==="Delete"){b.textContent="Tap again to delete";return}setNotes(notes().filter((_,j)=>j!==i))};
+    e.append(d,t,b); return e;
+  });
+  if(!items.length){const p=document.createElement("p");p.className="note";p.textContent="No notes yet.";items.push(p)}
+  $("noteList").replaceChildren(...items);
+}
+function renderDayNotes(){
+  const items=notes().filter(n=>new Date(n.at).toDateString()===sel.toDateString()).map(n=>{
+    const e=document.createElement("div"); e.className="entry";
+    const d=document.createElement("small"); d.textContent=n.added?"Added "+addedOn(n):new Date(n.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+    const t=document.createElement("p"); t.textContent=n.t; e.append(d,t); return e;
+  });
+  $("dayBox").hidden=!items.length; $("dayEntries").replaceChildren(...items);
+}
+function weighIns(){
+  const out=[];
+  for(let d=first;d<=last;d=add(d,1)){const v=get(d).kg;if(v!=null)out.push(v)}
+  return out;
+}
+function weightGoal(){
+  const w=weighIns(), target=goalKg(), start=(data.goals||{}).from??w[0], now=w[w.length-1];
+  if(!target||!w.length)return {target,now,done:false,pct:0};
+  const done=start>target?now<=target:start<target?now>=target:now===target;
+  const pct=done?100:start===target?0:Math.max(0,Math.min(100,(start-now)/(start-target)*100));
+  return {target,now,done,pct};
+}
+function targetBox(){
+  const {target,now,done,pct}=weightGoal();
+  const box=document.createElement("div"); box.className="hours"+(done?" on":"");
+  box.innerHTML='<div>Target weight<small></small></div><div class="bar"><i></i></div>';
+  box.querySelector("small").textContent=!target?"Set a target in Settings":now==null?"Target "+target+" kg. Log your weight on the Tracker tab.":"Latest "+now+" kg, target "+target+" kg"+(done?", goal reached":", "+Math.round(Math.abs(now-target)*10)/10+" kg to go");
+  box.querySelector(".bar").hidden=!target;
+  if(target)box.firstChild.append(countdown((data.goals||{}).due));
+  box.querySelector("i").style.width=pct+"%";
+  return box;
+}
+const dueOf=v=>parseDay(v)||parseDay((data.settings||{}).deadline)||new Date(midnight().getFullYear(),11,31);
+function overdue(d){
+  const t=midnight(), days=Math.round((t-d)/864e5), say=(n,w)=>n+" "+w+(n===1?"":"s");
+  let months=(t.getFullYear()-d.getFullYear())*12+t.getMonth()-d.getMonth();
+  if(t.getDate()<d.getDate()&&t.getDate()<new Date(t.getFullYear(),t.getMonth()+1,0).getDate())months--;
+  return months>0?say(months,"month"):days>=7?say(Math.floor(days/7),"week"):say(days,"day");
+}
+function countdown(v){
+  const d=dueOf(v), n=Math.round((d-midnight())/864e5), when=d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  const el=document.createElement("small");
+  el.textContent=n>0?n+(n===1?" day":" days")+" left, by "+when:n===0?"Due today":"Date passed, "+overdue(d)+" overdue";
+  if(n<0)el.className="late";
+  return el;
+}
+const goalKey=()=>"goals";
+const yg=()=>data[goalKey()]||{};
+const putGoal=patch=>{const k=goalKey(), before=yg();data[k]={...data[k],...patch};save(k);checkGoals(before);render()};
+const usedGoals=()=>GOALS.filter(id=>gcfg(id).type!=="off");
+const slotsFull=()=>usedGoals().length+(weightOn()?1:0)>=5;
+const history=()=>(data.history||{}).list||[];
+function setHistory(list){data.history={list};save("history")}
+function clearSlot(id){
+  data.settings={...data.settings,[id]:{name:"Goal "+(GOALS.indexOf(id)+1),type:"off",target:null,unit:"",due:null}};
+  const k=goalKey(), {[id]:gone,...rest}=data[k]||{}; data[k]=rest; save("settings"); save(k);
+}
+function checkGoals(before={}){
+  if(!ready)return;
+  for(const id of usedGoals()){
+    if(!reached(id))continue;
+    const c=gcfg(id);
+    setHistory([{at:Date.now(),slot:id,name:c.name,type:c.type,target:c.target,unit:c.unit,due:c.due,prev:before[id]||{}},...history()]);
+    clearSlot(id);
+  }
+  if(weightOn()&&weightGoal().done){
+    const {target,from,due,...rest}=data.goals||{};
+    setHistory([{at:Date.now(),type:"weight",name:"Target weight",target:Number(target),unit:"kg",prev:{from,due}},...history()]);
+    data.goals=rest; save("goals");
+  }
+}
+function moveBack(i){
+  const h=history()[i];
+  if(h.type==="weight"){
+    data.goals={...data.goals,target:h.target,...(h.prev.from!=null?{from:h.prev.from}:{}),...(h.prev.due?{due:h.prev.due}:{})}; save("goals");
+  }else{
+    const id=gcfg(h.slot).type==="off"?h.slot:GOALS.find(g=>gcfg(g).type==="off");
+    data.settings={...data.settings,[id]:{name:h.name,type:h.type,target:h.target,unit:h.unit,due:h.due||null}};
+    const k=goalKey(); data[k]={...data[k],[id]:h.prev}; save("settings"); save(k);
+  }
+  setHistory(history().filter((_,j)=>j!==i)); render();
+}
+function renderHistory(){
+  $("historyBox").hidden=!history().length;
+  $("historyList").replaceChildren(...history().map((h,i)=>{
+    const e=document.createElement("div"); e.className="won";
+    const t=document.createElement("div"); t.textContent=h.name;
+    const d=document.createElement("small");
+    d.textContent=(h.target?Number(h.target).toLocaleString("en-GB")+(h.unit?" "+h.unit:"")+", ":"")+"achieved "+new Date(h.at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+    t.append(d);
+    const b=document.createElement("button"); b.textContent="Undo"; b.setAttribute("aria-label","Move "+h.name+" back to active goals");
+    b.disabled=!ready||(h.type==="weight"?!weightOn()||!!goalKg():slotsFull());
+    b.onclick=()=>moveBack(i);
+    e.append(t,b); return e;
   }));
+}
+function setSetting(k,v){data.settings={...data.settings,[k]:v};save("settings");render()}
+function setCfg(k,patch){setSetting(k,{...cfg(k),...patch})}
+function buildSettings(){
+  $("habitSettings").replaceChildren(...Object.keys(DEF).map((k,i)=>{
+    const box=document.createElement("div"); box.className="entry";
+    box.innerHTML='<input class="field" type="text" maxlength="40" id="n-'+k+'" aria-label="Name of habit '+(i+1)+'"><label class="opt"><input type="checkbox" id="show-'+k+'"> Show this habit</label><label class="opt"><input type="checkbox" id="x-on-'+k+'"> Excludable</label><label class="opt"><input type="checkbox" id="wk-'+k+'"> Exclude weekends</label><label class="opt"><input type="checkbox" id="one-'+k+'"> Limit the X to once a week</label>';
+    const [name,show,x,wk,one]=box.querySelectorAll("input");
+    show.onchange=()=>setCfg(k,{show:show.checked});
+    one.onchange=()=>setCfg(k,{one:one.checked});
+    name.onchange=()=>setCfg(k,{name:name.value.trim()||DEF[k].name});
+    x.onchange=()=>setCfg(k,{x:x.checked});
+    wk.onchange=()=>setCfg(k,{wk:wk.checked});
+    return box;
+  }));
+  $("startIn").onchange=()=>{const d=parseDay($("startIn").value);if(d){data.settings={...data.settings,start:iso(d)};save("settings")}render()};
+  $("twDue").onchange=()=>{const d=parseDay($("twDue").value), {due,...rest}=data.goals||{};data.goals=d?{...rest,due:iso(d)}:rest;save("goals");render()};
+  $("weightOn").onchange=()=>{data.settings={...data.settings,weight:$("weightOn").checked};save("settings");render()};
+  $("todoOn").onchange=()=>{data.settings={...data.settings,todo:$("todoOn").checked};save("settings");render()};
+  $("feelOn").onchange=()=>{data.settings={...data.settings,feel:$("feelOn").checked};save("settings");render()};
+  $("twIn").onchange=()=>{
+    const el=$("twIn"), v=Math.round(parseFloat(el.value)*10)/10, {target,from,...rest}=data.goals||{};
+    if(el.value===""&&!el.validity.badInput)data.goals=rest;
+    else if(v>=30&&v<=300){const now=weighIns().pop(); data.goals={...rest,target:v,...(now!=null?{from:now}:{})}}
+    else{$("status").textContent="Enter a target between 30 and 300 kg.";return}
+    $("status").textContent="";save("goals");checkGoals();render();
+  };
+}
+function buildGoalSettings(){
+  $("goalSettings").replaceChildren(...GOALS.map((id,i)=>{
+    const box=document.createElement("div"); box.className="entry";
+    box.innerHTML='<input class="field" type="text" maxlength="40" id="'+id+'-name" aria-label="Name of goal '+(i+1)+'"><select class="field" id="'+id+'-type" aria-label="Type of goal '+(i+1)+'"><option value="tick">Tick box</option><option value="count">Counter (+1)</option><option value="total">Running total</option><option value="best">Personal best</option><option value="off">Empty</option></select><div class="add" style="margin-top:8px"><input class="field" style="margin:0" type="number" inputmode="decimal" step="any" id="'+id+'-target" placeholder="Target" aria-label="Target for goal '+(i+1)+'"><input class="field" style="margin:0" type="text" maxlength="12" id="'+id+'-unit" placeholder="Unit, e.g. km" aria-label="Unit for goal '+(i+1)+'"></div><label class="opt" for="'+id+'-due">Target date</label><input class="field" style="margin:0" type="date" id="'+id+'-due"><button type="button" id="'+id+'-clear" style="width:100%;margin-top:8px;color:#d33a32">Clear goal</button>';
+    const clear=box.querySelector("button");
+    clear.onclick=()=>{if(clear.textContent==="Clear goal"){clear.textContent="Tap again to clear";return}clear.textContent="Clear goal";clearSlot(id);render()};
+    clear.onblur=()=>{clear.textContent="Clear goal"};
+    const put=patch=>{setSetting(id,{...gcfg(id),...patch});checkGoals();render()};
+    const [name,target,unit,due]=box.querySelectorAll("input"), type=box.querySelector("select");
+    due.onchange=()=>{const d=parseDay(due.value);put({due:d?iso(d):null})};
+    name.onchange=()=>put({name:name.value.trim()||"Goal "+(i+1)});
+    type.onchange=()=>{
+      if(type.value==="off"){clearSlot(id);render();return}
+      if(!gcfg(id).due)data.settings={...data.settings,[id]:{...gcfg(id),due:iso(dueOf(null))}};
+      const k=goalKey(), {[id]:gone,...rest}=data[k]||{}; data[k]=rest; save(k); put({type:type.value});
+    };
+    target.onchange=()=>{const v=parseFloat(target.value);put({target:v>0?round2(v):null})};
+    unit.onchange=()=>put({unit:unit.value.trim()});
+    return box;
+  }));
+}
+function renderSettings(){
+  const set=(id,v)=>{const el=$(id);if(document.activeElement!==el)el.value=v;el.disabled=!ready};
+  for(const k of Object.keys(DEF)){
+    set("n-"+k,cfg(k).name);
+    $("show-"+k).checked=cfg(k).show; $("show-"+k).disabled=!ready||(cfg(k).show&&H.length===1);
+    for(const [id,on] of [["x-on-"+k,cfg(k).x],["wk-"+k,cfg(k).wk],["one-"+k,cfg(k).one]]){$(id).checked=on;$(id).disabled=!ready}
+  }
+  for(const id of GOALS){
+    const c=gcfg(id);
+    set(id+"-name",c.name); set(id+"-type",c.type); set(id+"-target",c.target??""); set(id+"-unit",c.unit);
+    $(id+"-target").parentElement.hidden=c.type==="tick"||c.type==="off";
+    $(id+"-clear").hidden=c.type==="off"; $(id+"-clear").disabled=!ready;
+    $(id+"-type").disabled=!ready||(c.type==="off"&&slotsFull());
+  }
+  set("twIn",goalKg()??"");
+  set("startIn",iso(first));
+  set("twDue",iso(dueOf((data.goals||{}).due)));
+  for(const id of GOALS){
+    set(id+"-due",iso(dueOf(gcfg(id).due)));
+    const off=gcfg(id).type==="off"; $(id+"-due").hidden=off; $(id+"-due").previousElementSibling.hidden=off;
+  }
+  const on=weightOn();
+  $("weightOn").checked=on; $("weightOn").disabled=!ready;
+  $("twIn").hidden=$("twDue").hidden=$("twDueLabel").hidden=!on;
+  $("kg").closest(".weight").hidden=!on;
+  $("feelBox").hidden=$("feelStats").hidden=!feelingsOn();
+  $("vt").hidden=!todoTabOn();
+  $("todoOn").checked=todoTabOn(); $("todoOn").disabled=!ready;
+  $("feelOn").checked=feelingsOn(); $("feelOn").disabled=!ready;
+  $("chart").closest("section").hidden=!on;
+}
+function renderGoals(today){
+  const items=[...usedGoals().map(goalBox),...(weightOn()?[targetBox()]:[])];
+  if(!slotsFull()){
+    const b=document.createElement("button"); b.textContent="+ Add a goal"; b.onclick=()=>$("vs").click(); items.push(b);
+  }
+  $("goals").replaceChildren(...items);
+  renderHistory();
 }
 function insights(today){
   const perfect=d=>done(d)===applies(d).length;
@@ -300,22 +724,55 @@ function insights(today){
   list("good",good.length?good:["No habit is at 80% yet. Your closest is "+say(rated[0])+"."]);
   list("weak",weak.length?weak:["Every habit is at 80% or higher."]);
 }
-const TABS=[["vd","pageDay"],["va","pageStats"],["vg","pageGoals"]];
+const TABS=[["vd","pageDay"],["vt","pageTodo"],["va","pageStats"],["vg","pageGoals"],["vn","pageNotes"],["vs","pageSettings"]];
 for(const [id] of TABS)$(id).onclick=()=>TABS.forEach(([t,pg])=>{$(pg).hidden=t!==id;$(t).setAttribute("aria-pressed",t===id)});
 $("kg").onchange=saveWeight;
+$("tPrev").onclick=()=>{tShift--;renderTodos()};
+$("tNext").onclick=()=>{tShift++;renderTodos()};
+$("todoBtn").onclick=addTodo;
+$("todoIn").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)addTodo()};
+$("feelPrev").onclick=()=>{feelShift--;feelChart()};
+$("feelNext").onclick=()=>{feelShift++;feelChart()};
+$("noteAdd").onclick=()=>{const t=$("noteIn").value.trim();if(!t)return;const nd=$("noteDate"), day=parseDay(nd.value)||midnight();
+  if(day>midnight()){$("status").textContent="Pick today or an earlier date.";return}
+  const now=Date.now(), note=+day===+midnight()?{at:now,t}:{at:day.setHours(12),added:now,t};
+  $("status").textContent="";$("noteIn").value="";delete nd.dataset.picked;setNotes([note,...notes()].sort((a,b)=>b.at-a.at))};
+$("noteDate").onchange=e=>{e.target.dataset.picked="1";noteLabel()};
+$("noteDate").onclick=e=>{try{e.target.showPicker()}catch(x){}};
+$("unwell").onclick=()=>{
+  if(get(sel).u){setExcluded(false);return}
+  whyFor=sel.getTime(); $("whyIn").value=""; $("whyOk").disabled=true; render(); $("whyIn").focus();
+};
+$("whyIn").oninput=()=>{$("whyOk").disabled=!$("whyIn").value.trim()};
+$("whyCancel").onclick=()=>{whyFor=null; render()};
+$("whyOk").onclick=()=>{const t=$("whyIn").value.trim(); if(t&&whyFor===sel.getTime())setExcluded(true,t)};
+function setExcluded(on,why){
+  const m=mk(sel), day={...get(sel)};
+  if(on){day.u=true; day.why=why}else{delete day.u; delete day.why}
+  whyFor=null; data[m]={...data[m],[dk(sel)]:day}; save(m); render();
+}
 document.addEventListener("click",e=>{if(e.target!==$("kg"))$("kg").blur()},true);
 $("prev").onclick=()=>{sel=add(sel,-1);view=mi(sel);render()};
 $("next").onclick=()=>{sel=add(sel,1);view=mi(sel);render()};
 $("pm").onclick=()=>{view--;render()};
 $("nm").onclick=()=>{view++;render()};
 for(const [id,s] of [["tm","m"],["ty","y"]])$(id).onclick=()=>{scope=s;$("tm").setAttribute("aria-pressed",s==="m");$("ty").setAttribute("aria-pressed",s==="y");render()};
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
+let seen=midnight();
+function newDay(){
+  const t=midnight(); if(+t===+seen)return false;
+  const follow=+sel===+clamp(seen); seen=t;
+  if(follow){sel=clamp(t);view=mi(sel)}
+  render(); return true;
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!newDay())render()});
+window.addEventListener("pageshow",newDay);
+setInterval(newDay,30000);
 
 function useLocal(){
   local=true;ready=true;
   try{data=JSON.parse(localStorage.getItem("habits2027"))||{}}catch(e){}
   navigator.storage?.persist?.();
-  $("status").textContent="Saved on this device.";render();
+  $("status").textContent="";ensureStart();render();
 }
 async function start(){
   render();
@@ -328,24 +785,38 @@ async function start(){
   col.onSnapshot(snap=>{
     if(!ready&&snap.metadata?.fromCache)return;
     snap.docs.forEach(doc=>{if(!busy[doc.id])data[doc.id]={...doc.data().days}});
-    if(!ready){ready=true;clearTimeout(slow);$("status").textContent="Your ticks save automatically."}
+    if(!ready){ready=true;clearTimeout(slow);$("status").textContent="";ensureStart()}
     render();
   },()=>{clearTimeout(slow);ready=false;$("status").textContent="Couldn't load your ticks. Close and reopen the page.";render()});
 }
+let pending=null;
 $("bkSave").onclick=async()=>{
-  const name="habits-backup.json", file=new File([JSON.stringify(data)],name,{type:"application/json"});
-  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
-  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();
+  const name="habits-backup.json", text=JSON.stringify(data);
+  try{
+    const downloads=window.claude?.use&&await claude.use("downloads");
+    if(downloads){await downloads.save({filename:name,data:text});return}
+    const file=new File([text],name,{type:"application/json"});
+    if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}
+    const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();
+  }catch(e){}
 };
 $("bkLoad").onclick=()=>$("bkFile").click();
 $("bkFile").onchange=async e=>{
   const f=e.target.files[0]; if(!f)return;
   try{const d=JSON.parse(await f.text());
-    if(!d||typeof d!=="object"||!Object.keys(d).every(k=>k==="goals"||/^\d{4}-\d{2}$/.test(k)))throw 0;
-    if(confirm("Replace what's on this device with the backup?")){data=d;save();render()}
+    if(!d||typeof d!=="object"||!Object.keys(d).every(k=>/^(settings|notes|todos|history|goals(-\d{4})?|\d{4}-\d{2})$/.test(k)&&d[k]&&typeof d[k]==="object"))throw 0;
+    pending=d;$("bkConfirm").hidden=!ready;$("status").textContent="";
   }catch(x){$("status").textContent="That file isn't a habit tracker backup."}
   e.target.value="";
 };
+$("bkConfirm").onclick=()=>{
+  if(!pending)return;
+  const keys=new Set([...Object.keys(data),...Object.keys(pending)]);
+  data=Object.fromEntries([...keys].map(k=>[k,pending[k]||{}]));
+  keys.forEach(save);pending=null;$("bkConfirm").hidden=true;ensureStart();render();
+};
+buildSettings();
+buildGoalSettings();
 let openedOn=+midnight();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&+midnight()!==openedOn){openedOn=+midnight();sel=clamp(midnight());view=mi(sel);render()}});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
