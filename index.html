@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Habits">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Habit tracker 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* One phone column: day, month, progress */
+:root{--bg:#eef2f4;--card:#fff;--fg:#14252e;--mute:#566a75;--line:#d3dde2;--accent:#0f6e73;--on:#fff;--soft:#cfe8e6;--leave:#8a5a00;
+--head:'Fraunces',Georgia,serif;--body:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e171c;--card:#17232a;--fg:#e6eef1;--mute:#98abb4;--line:#2b3b44;--accent:#5cc4c2;--on:#082123;--soft:#1d4245;--leave:#e3b45c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e171c;--card:#17232a;--fg:#e6eef1;--mute:#98abb4;--line:#2b3b44;--accent:#5cc4c2;--on:#082123;--soft:#1d4245;--leave:#e3b45c;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px}
+main{max-width:440px;margin:0 auto;display:grid;gap:16px}
+h1,h2{font-family:var(--head);margin:0;text-wrap:balance}
+h1{font-size:26px}h2{font-size:18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:40px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center}
+.nav button{width:44px;flex:none;font-size:20px}
+.note{color:var(--mute);font-size:13px;margin:8px 0 0}
+#habits{display:grid;gap:8px;margin-top:12px}
+.habit{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;width:100%}
+.box{width:26px;height:26px;border:2px solid var(--mute);border-radius:7px;flex:none;display:grid;place-items:center;font-weight:600}
+.habit[aria-pressed="true"]{background:var(--soft);border-color:var(--accent)}
+.habit[aria-pressed="true"] .box{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.leave{display:flex;gap:10px;align-items:center;margin-top:12px;color:var(--leave);font-weight:500}
+.leave input{width:20px;height:20px;accent-color:var(--leave)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center}
+.grid span{color:var(--mute);font-size:12px}
+.day{padding:0;min-width:0;min-height:40px;border-color:transparent;font-variant-numeric:tabular-nums;line-height:1.1}
+.day small{display:block;font-size:9px;color:var(--leave);height:10px}
+.day.good{background:#1f7a45;color:#fff}.day.mid{background:#f0b429;color:#1f1600}.day.bad{background:#c0392b;color:#fff}
+.day.good small,.day.mid small,.day.bad small{color:inherit}
+.day.sel{border:2px solid var(--fg)}
+.stat{margin-top:12px}.stat div:first-child{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--accent)}
+.tabs{display:flex;gap:6px;margin-top:10px}.tabs button{flex:1}.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.page{display:grid;gap:16px}
+.big{font:600 40px/1.1 var(--head);color:var(--accent);font-variant-numeric:tabular-nums}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+ul{margin:8px 0 0;padding-left:18px}li{margin-top:4px}
+.row{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row.on{background:var(--soft);border-color:var(--accent)}
+.row button{border:0;border-radius:0}
+.row button:focus-visible{outline-offset:-3px}
+.row .habit{flex:1;min-width:0;background:none}
+.skip{width:52px;flex:none;padding:0;color:#d33a32;font-size:28px;line-height:1}
+.skip[aria-pressed="true"]{background:#d33a32;color:#fff}
+.row .skip:disabled{color:var(--mute)}
+.habit small{display:block;font-size:12px;color:var(--mute)}
+.weight{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px}
+.weight label{flex:1}
+.weight input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;width:96px;min-height:40px;padding:0 8px;text-align:right;font-size:16px}
+#chart svg{display:block;width:100%;height:auto;margin-top:8px;font:11px var(--body);fill:var(--mute)}
+.day.today{width:40px;height:40px;justify-self:center;border:3px solid var(--fg);border-radius:50%}
+.hours{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.hours.on{background:var(--soft);border-color:var(--accent)}
+.hours small{display:block;font-size:12px;color:var(--mute)}
+.add{display:flex;gap:8px}.add input{flex:1;min-width:0;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px}
+.add button{width:72px;background:var(--accent);color:var(--on);border-color:var(--accent)}
+:root{color-scheme:light dark}
+html{padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Habit tracker 2027</h1><p class="note" id="status" role="status">Loading your ticks…</p></header>
+<div class="tabs" style="margin:0"><button id="vd" aria-pressed="true">Tracker</button><button id="va" aria-pressed="false">Progress</button><button id="vg" aria-pressed="false">Goals</button></div>
+<div class="page" id="pageDay">
+<section>
+  <div class="nav"><button id="prev" aria-label="Previous day">‹</button><h2 id="date"></h2><button id="next" aria-label="Next day">›</button></div>
+  <div id="habits"></div>
+  <div class="weight"><label for="kg">Weight</label><input id="kg" type="number" inputmode="decimal" step="0.1" min="20" max="400"><span>kg</span></div>
+</section>
+<section>
+  <div class="nav"><button id="pm" aria-label="Previous month">‹</button><h2 id="month"></h2><button id="nm" aria-label="Next month">›</button></div>
+  <div class="grid" id="cal"></div>
+</section>
+</div>
+<div class="page" id="pageStats" hidden>
+<section>
+  <h2>Perfect-day streak</h2>
+  <div class="pair"><div><div class="big" id="now">0</div>Current</div><div><div class="big" id="best">0</div>Best</div></div>
+</section>
+<section><h2>Weight</h2><p class="note" id="weightNow"></p><div id="chart"></div></section>
+<section><h2>What you do well</h2><ul id="good"></ul></section>
+<section><h2>Where to improve</h2><ul id="weak"></ul></section>
+<section>
+  <h2>Completion</h2>
+  <div class="tabs"><button id="tm" aria-pressed="true">This month</button><button id="ty" aria-pressed="false">Since 28 Dec</button></div>
+  <div id="stats"></div>
+</section>
+</div>
+<div class="page" id="pageGoals" hidden>
+<section><h2>Countdown</h2><div class="big" id="left"></div><div id="leftText"></div></section>
+<section><h2>Goals</h2><div id="goals" style="display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px"></div></section>
+</div>
+<section><h2>Backup</h2><p class="note">Your log is saved on this device only. Save a backup now and then.</p>
+<div class="tabs"><button id="bkSave">Save backup</button><button id="bkLoad">Restore</button></div><input type="file" id="bkFile" accept=".json,application/json" hidden></section>
+</main>
+<script>
+const H=[["r","Read"],["w","Drink 3L of water"],["h","7.5 billable hours"],["s","10,000 steps"],["e","Eating plan"]];
+const $=id=>document.getElementById(id);
+const first=new Date(2026,11,28), last=new Date(2027,11,31);
+const midnight=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const clamp=d=>d<first?first:d>last?last:d;
+const mi=d=>(d.getFullYear()-2026)*12+d.getMonth()-11;
+const mk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+const dk=d=>String(d.getDate()).padStart(2,"0");
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+let sel=clamp(midnight()), view=mi(sel), scope="m";
+let data={}, ready=false, col=null, local=false;
+const busy={}, dirty={};
+const get=d=>(data[mk(d)]||{})[dk(d)]||{};
+const weekday=d=>d.getDay()%6!==0;
+const applies=d=>H.filter(([k])=>k!=="h"||weekday(d));
+const SKIP={h:["l","Annual leave"],e:["c","Cheat day"]};
+const skipped=(d,k)=>!!(SKIP[k]&&get(d)[SKIP[k][0]]);
+const ok=(d,k)=>skipped(d,k)||!!get(d)[k];
+const otherCheat=d=>{const mon=add(d,-((d.getDay()+6)%7));return [0,1,2,3,4,5,6].map(i=>add(mon,i)).find(x=>+x!==+d&&get(x).c)};
+const done=d=>applies(d).filter(([k])=>ok(d,k)).length;
+
+function change(key,val){
+  const m=mk(sel), day={...get(sel),[key]:val?1:0};
+  data[m]={...data[m],[dk(sel)]:day};
+  save(m); render();
+}
+async function save(m){
+  if(local){try{localStorage.setItem("habits2027",JSON.stringify(data));$("status").textContent="Saved on this device."}catch(e){$("status").textContent="This browser can't save your ticks."}return}
+  dirty[m]=true; if(busy[m])return; busy[m]=true;
+  while(dirty[m]){
+    dirty[m]=false;
+    try{await col.doc(m).set({days:data[m]});$("status").textContent="Saved"}
+    catch(e){$("status").textContent="Couldn't save that change. Check your connection and tick it again."}
+  }
+  busy[m]=false;
+}
+let inputDay=sel;
+function saveWeight(){
+  const el=$("kg"), v=parseFloat(el.value), m=mk(inputDay), day={...get(inputDay)};
+  if(el.value===""&&!el.validity.badInput)delete day.kg;
+  else if(v>=20&&v<=400)day.kg=Math.round(v*10)/10;
+  else{$("status").textContent="Enter a weight between 20 and 400 kg.";return}
+  data[m]={...data[m],[dk(inputDay)]:day}; save(m); weightChart();
+}
+function render(){
+  const today=midnight(), future=sel>today, x=get(sel);
+  $("date").textContent=sel.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"long"});
+  if(+inputDay!==+sel||document.activeElement!==$("kg"))$("kg").value=x.kg??"";
+  inputDay=sel; $("kg").disabled=!ready||future;
+  $("prev").disabled=sel<=first; $("next").disabled=sel>=last;
+  const used=otherCheat(sel);
+  $("habits").replaceChildren(...applies(sel).map(([k,n])=>{
+    const off=skipped(sel,k), on=!off&&!!x[k];
+    const row=document.createElement("div"); row.className="row"+(on?" on":"");
+    const b=document.createElement("button"); b.className="habit"; b.id="h-"+k;
+    b.setAttribute("aria-pressed",on); b.disabled=!ready||future||off;
+    b.innerHTML='<span class="box">'+(on?"✓":off?"–":"")+'</span><span></span>';
+    b.lastChild.textContent=n; b.onclick=()=>{change(k,!x[k]);$("h-"+k).focus()}; row.append(b);
+    if(SKIP[k]){
+      const [f,label]=SKIP[k];
+      if(off){const t=document.createElement("small");t.textContent=label+", counts as done";b.lastChild.append(t)}
+      const c=document.createElement("button"); c.className="skip"; c.id="x-"+k; c.textContent="×";
+      c.setAttribute("aria-pressed",off); c.setAttribute("aria-label",label);
+      c.disabled=!ready||(k==="e"&&!off&&!!used);
+      c.onclick=()=>{change(f,!off);$("x-"+k).focus()}; row.append(c);
+    }
+    return row;
+  }));
+
+  const vm=new Date(2027,view-1,1);
+  $("month").textContent=vm.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+  $("pm").disabled=view===0; $("nm").disabled=view===12;
+  const cells=["M","T","W","T","F","S","S"].map(t=>{const s=document.createElement("span");s.textContent=t;return s});
+  for(let i=(vm.getDay()+6)%7;i>0;i--)cells.push(document.createElement("span"));
+  for(let d=vm;d.getMonth()===vm.getMonth();d=add(d,1)){
+    const day=d, b=document.createElement("button"), n=done(d), all=applies(d).length;
+    b.className="day"+(+d===+today?" today"+(n===all?" good":""):d>=first&&d<today?(n===all?" good":n*2>=all?" mid":" bad"):"")+(+d===+sel?" sel":"");
+    b.innerHTML=d.getDate()+"<small>"+[get(d).l&&weekday(d)?"AL":"",get(d).c?"CD":""].join(" ")+"</small>";
+    b.setAttribute("aria-label",d.getDate()+", "+n+" of "+all+" done"+(get(d).l?", annual leave":"")+(get(d).c?", cheat day":""));
+    b.disabled=day<first; b.onclick=()=>{sel=day;render()}; cells.push(b);
+  }
+  $("cal").replaceChildren(...cells);
+
+  const from=scope==="m"&&vm>first?vm:first;
+  let to=scope==="m"?new Date(vm.getFullYear(),vm.getMonth()+1,0):last; if(today<to)to=today;
+  const tally=H.map(()=>[0,0]);
+  for(let d=from;d<=to;d=add(d,1))applies(d).forEach(([k])=>{const t=tally[H.findIndex(h=>h[0]===k)];t[1]++;if(ok(d,k))t[0]++});
+  insights(today);
+  weightChart();
+  renderGoals(today);
+  $("stats").innerHTML=H.map(([k,n],i)=>{const [a,b]=tally[i],p=b?Math.round(a/b*100):0;
+    return '<div class="stat"><div><span>'+n+'</span><span>'+(b?a+"/"+b+" · "+p+"%":"Not started")+'</span></div><div class="bar"><i style="width:'+p+'%"></i></div></div>'}).join("");
+}
+const GOAL=75;
+function weightChart(){
+  const pts=[];
+  for(let d=first;d<=last;d=add(d,1)){const v=get(d).kg;if(v!=null)pts.push([d,v])}
+  if(!pts.length){$("weightNow").textContent="Add your weight on the Tracker tab to start the chart. Goal: "+GOAL+" kg.";$("chart").replaceChildren();return}
+  const v=pts.map(p=>p[1]), lo=Math.floor((Math.min(GOAL,...v)-2)/5)*5, hi=Math.ceil((Math.max(GOAL,...v)+2)/5)*5;
+  const day=d=>Math.round((d-first)/864e5), x0=day(pts[0][0]), span=Math.max(day(pts[pts.length-1][0])-x0,7);
+  const X=d=>36+(day(d)-x0)/span*290, Y=k=>12+(hi-k)/(hi-lo)*150;
+  const step=Math.max(5,Math.ceil((hi-lo)/25)*5), f=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  let g="";
+  for(let k=lo;k<=hi;k+=step)g+=`<line x1="36" x2="326" y1="${Y(k)}" y2="${Y(k)}" stroke="var(--line)"/><text x="30" y="${Y(k)+4}" text-anchor="end">${k}</text>`;
+  g+=`<line x1="36" x2="326" y1="${Y(GOAL)}" y2="${Y(GOAL)}" stroke="var(--leave)" stroke-width="2" stroke-dasharray="6 4"/><text x="326" y="${Y(GOAL)-5}" text-anchor="end" style="fill:var(--leave)">Goal ${GOAL} kg</text>`;
+  g+=`<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${pts.map(([d,k])=>X(d)+","+Y(k)).join(" ")}"/>`;
+  g+=pts.map(([d,k])=>`<circle cx="${X(d)}" cy="${Y(k)}" r="3" fill="var(--accent)"><title>${f(d)}: ${k} kg</title></circle>`).join("");
+  g+=`<text x="36" y="180">${f(pts[0][0])}</text><text x="326" y="180" text-anchor="end">${f(add(pts[0][0],span))}</text>`;
+  const now=v[v.length-1], gap=Math.round((now-GOAL)*10)/10;
+  $("weightNow").textContent="Latest: "+now+" kg, "+(gap===0?"on your goal.":Math.abs(gap)+" kg "+(gap>0?"above":"below")+" your "+GOAL+" kg goal.");
+  $("chart").innerHTML=`<svg viewBox="0 0 340 186" role="img" aria-label="Weight over time against a ${GOAL} kg goal">${g}</svg>`;
+}
+const GOALS=[["tw","Target weight"],["bk","30 books"],["hr","1,500 billable hours"]];
+function bookRow(){
+  const n=(data.goals||{}).n||0, row=document.createElement("div");
+  row.className="row"+(n>=30?" on":""); row.style.alignItems="center";
+  const t=document.createElement("div"); t.style.cssText="flex:1;min-width:0;padding:12px";
+  t.textContent="30 books"; const c=document.createElement("small"); c.style.cssText="display:block;color:var(--mute)"; c.textContent=n+" read"+(n>=30?", goal reached":""); t.append(c); row.append(t);
+  for(const [id,label,step,name] of [["bm","−1",-1,"Remove a book"],["bp","+1",1,"Add a finished book"]]){
+    const b=document.createElement("button"); b.id=id; b.textContent=label; b.setAttribute("aria-label",name);
+    b.style.cssText="width:56px;align-self:stretch;font-size:18px;font-weight:600"+(step>0?";color:var(--accent)":"");
+    b.disabled=!ready||(step<0&&!n);
+    b.onclick=()=>{data.goals={...data.goals,n:Math.max(0,n+step)};save("goals");render();$(id).focus()};
+    row.append(b);
+  }
+  return row;
+}
+let draft="";
+function setHours(log){data.goals={...data.goals,log};save("goals");render()}
+function hoursBox(){
+  const log=(data.goals||{}).log||[], total=Math.round(log.reduce((a,v)=>a+v,0)*100)/100;
+  const num=v=>v.toLocaleString("en-GB",{maximumFractionDigits:2});
+  const box=document.createElement("form"); box.className="hours"+(total>=1500?" on":""); box.noValidate=true;
+  box.innerHTML='<div>1,500 billable hours<small></small></div><div class="bar"><i></i></div><div class="add"><input id="hrIn" type="number" inputmode="decimal" step="any" placeholder="e.g. 6.2" aria-label="Hours to add"><button id="hrAdd">Add</button></div><button type="button" id="hrUndo"></button>';
+  box.querySelector("small").textContent=num(total)+" logged"+(total>=1500?", goal reached":", "+num(Math.round((1500-total)*100)/100)+" to go");
+  box.querySelector("i").style.width=Math.min(100,total/15)+"%";
+  const input=box.querySelector("input"), add=box.querySelector("#hrAdd"), undo=box.querySelector("#hrUndo");
+  input.value=draft; input.oninput=()=>draft=input.value; input.disabled=add.disabled=!ready;
+  box.onsubmit=e=>{e.preventDefault();const v=Math.round(parseFloat(input.value)*100)/100;
+    if(!(v>0&&v<=1500)){$("status").textContent="Enter hours between 0.01 and 1500.";return}
+    draft="";setHours([...log,v])};
+  undo.hidden=!log.length; undo.disabled=!ready; undo.textContent="Undo last ("+num(log[log.length-1]||0)+" hours)";
+  undo.onclick=()=>setHours(log.slice(0,-1));
+  return box;
+}
+function renderGoals(today){
+  const n=Math.max(0,Math.round((new Date(2027,11,20)-today)/864e5));
+  $("left").textContent=n; $("leftText").textContent=(n===1?"day":"days")+" until 20 December 2027";
+  $("goals").replaceChildren(...GOALS.map(([k,name])=>{
+    if(k==="bk")return bookRow();
+    if(k==="hr")return hoursBox();
+    const on=!!(data.goals||{})[k], b=document.createElement("button");
+    b.className="habit"; b.id="g-"+k; b.setAttribute("aria-pressed",on); b.disabled=!ready;
+    b.innerHTML='<span class="box">'+(on?"✓":"")+'</span><span></span>'; b.lastChild.textContent=name;
+    b.onclick=()=>{data.goals={...data.goals,[k]:on?0:1};save("goals");render();$("g-"+k).focus()};
+    return b;
+  }));
+}
+function insights(today){
+  const perfect=d=>done(d)===applies(d).length;
+  let now=0,best=0,run=0;
+  for(let d=first;d<=today&&d<=last;d=add(d,1)){
+    if(perfect(d)){run++;best=Math.max(best,run)} else if(+d!==+today)run=0;
+    now=run;
+  }
+  $("now").textContent=now; $("best").textContent=best;
+
+  const tally=H.map(([k,n])=>({k,n,a:0,b:0})), wd=[0,1,2,3,4,5,6].map(()=>[0,0]);
+  let days=0;
+  for(let d=first;d<=last&&d<=today;d=add(d,1)){
+    if(+d===+today&&!perfect(d))continue;
+    days++;
+    applies(d).forEach(([k])=>{const t=tally.find(t=>t.k===k);t.b++;wd[d.getDay()][1]++;if(ok(d,k)){t.a++;wd[d.getDay()][0]++}});
+  }
+  const list=(id,items)=>$(id).replaceChildren(...items.map(t=>{const li=document.createElement("li");li.textContent=t;return li}));
+  if(days<7){
+    const msg="Needs "+(7-days)+" more "+(7-days===1?"day":"days")+" of tracking before there's a fair picture.";
+    list("good",[msg]);list("weak",[msg]);return;
+  }
+  const rated=tally.filter(t=>t.b).map(t=>({...t,p:Math.round(t.a/t.b*100)})).sort((x,y)=>y.p-x.p);
+  const say=t=>t.n+": "+t.p+"% ("+t.a+" of "+t.b+" days)";
+  const good=rated.filter(t=>t.p>=80).map(say), weak=rated.filter(t=>t.p<80).reverse().map(say);
+  if(days>=14){
+    const names=["Sundays","Mondays","Tuesdays","Wednesdays","Thursdays","Fridays","Saturdays"];
+    const w=wd.map(([a,b],i)=>({n:names[i],p:b?Math.round(a/b*100):null})).filter(x=>x.p!==null).sort((x,y)=>y.p-x.p);
+    const hi=w[0],lo=w[w.length-1];
+    if(hi.p>lo.p){good.push("Strongest day: "+hi.n+" ("+hi.p+"% of ticks)");weak.push("Toughest day: "+lo.n+" ("+lo.p+"% of ticks)")}
+  }
+  list("good",good.length?good:["No habit is at 80% yet. Your closest is "+say(rated[0])+"."]);
+  list("weak",weak.length?weak:["Every habit is at 80% or higher."]);
+}
+const TABS=[["vd","pageDay"],["va","pageStats"],["vg","pageGoals"]];
+for(const [id] of TABS)$(id).onclick=()=>TABS.forEach(([t,pg])=>{$(pg).hidden=t!==id;$(t).setAttribute("aria-pressed",t===id)});
+$("kg").onchange=saveWeight;
+document.addEventListener("click",e=>{if(e.target!==$("kg"))$("kg").blur()},true);
+$("prev").onclick=()=>{sel=add(sel,-1);view=mi(sel);render()};
+$("next").onclick=()=>{sel=add(sel,1);view=mi(sel);render()};
+$("pm").onclick=()=>{view--;render()};
+$("nm").onclick=()=>{view++;render()};
+for(const [id,s] of [["tm","m"],["ty","y"]])$(id).onclick=()=>{scope=s;$("tm").setAttribute("aria-pressed",s==="m");$("ty").setAttribute("aria-pressed",s==="y");render()};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
+
+function useLocal(){
+  local=true;ready=true;
+  try{data=JSON.parse(localStorage.getItem("habits2027"))||{}}catch(e){}
+  navigator.storage?.persist?.();
+  $("status").textContent="Saved on this device.";render();
+}
+async function start(){
+  render();
+  if(!window.claude?.use)return useLocal();
+  const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+  const id=user&&await user.id();
+  if(!db||!id)return useLocal();
+  col=db.collection("data/users/"+id);
+  const slow=setTimeout(()=>{if(!ready)$("status").textContent="Still loading. Check your connection."},10000);
+  col.onSnapshot(snap=>{
+    if(!ready&&snap.metadata?.fromCache)return;
+    snap.docs.forEach(doc=>{if(!busy[doc.id])data[doc.id]={...doc.data().days}});
+    if(!ready){ready=true;clearTimeout(slow);$("status").textContent="Your ticks save automatically."}
+    render();
+  },()=>{clearTimeout(slow);ready=false;$("status").textContent="Couldn't load your ticks. Close and reopen the page.";render()});
+}
+$("bkSave").onclick=async()=>{
+  const name="habits-backup.json", file=new File([JSON.stringify(data)],name,{type:"application/json"});
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();
+};
+$("bkLoad").onclick=()=>$("bkFile").click();
+$("bkFile").onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  try{const d=JSON.parse(await f.text());
+    if(!d||typeof d!=="object"||!Object.keys(d).every(k=>k==="goals"||/^\d{4}-\d{2}$/.test(k)))throw 0;
+    if(confirm("Replace what's on this device with the backup?")){data=d;save();render()}
+  }catch(x){$("status").textContent="That file isn't a habit tracker backup."}
+  e.target.value="";
+};
+let openedOn=+midnight();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&+midnight()!==openedOn){openedOn=+midnight();sel=clamp(midnight());view=mi(sel);render()}});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+start();
+</script>
+</body>
+</html>
